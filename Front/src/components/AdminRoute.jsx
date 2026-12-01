@@ -1,3 +1,5 @@
+// Защита админ-маршрута: доступ только для роли admin.
+
 import { Navigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 

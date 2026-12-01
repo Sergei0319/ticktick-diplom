@@ -1,3 +1,5 @@
+// Карточка заметки в списке: заголовок, фрагмент и теги.
+
 import { Card, Tag } from "antd";
 import { Link } from "react-router-dom";
 

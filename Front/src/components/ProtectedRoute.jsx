@@ -1,3 +1,5 @@
+// Защита маршрутов: доступ только при наличии access-токена.
+
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 

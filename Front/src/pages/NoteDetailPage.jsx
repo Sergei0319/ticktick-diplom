@@ -1,9 +1,13 @@
+// Редактор одной заметки.
+// Заголовок, теги, текст с wiki-ссылками, сохранение и экспорт.
+
 import { Button, Input, Space, message } from "antd";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { apiGet, apiSend, http } from "../api/client";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { Loader } from "../components/Loader";
+import { NoteWikiLinks } from "../components/NoteWikiLinks";
 import { PageTitle } from "../components/PageTitle";
 
 const { TextArea } = Input;
@@ -17,13 +21,19 @@ export function NoteDetailPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
+  const [noteTitles, setNoteTitles] = useState([]);
 
   useEffect(() => {
     (async () => {
       try {
-        const n = await apiGet(`/api/notes/${id}`);
+        const [n, all] = await Promise.all([apiGet(`/api/notes/${id}`), apiGet("/api/notes")]);
         setNote(n);
         setTagsText((n.tags || []).join(", "));
+        setNoteTitles(
+          all
+            .filter((item) => item.id !== id)
+            .map((item) => ({ id: item.id, title: item.title }))
+        );
       } catch (e) {
         setError(e.message);
       } finally {
@@ -110,6 +120,12 @@ export function NoteDetailPage() {
         value={note.content}
         onChange={(e) => setNote({ ...note, content: e.target.value })}
         placeholder="Markdown, wiki: [[Название другой заметки]]"
+      />
+      <NoteWikiLinks
+        content={note.content}
+        outgoingLinks={note.outgoingLinks}
+        incomingLinks={note.incomingLinks}
+        noteTitles={noteTitles}
       />
     </div>
   );

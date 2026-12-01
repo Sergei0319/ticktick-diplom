@@ -1,3 +1,9 @@
+"""Конфигурация API.
+
+Читает параметры из .env и переменных окружения: база данных,
+JWT, CORS, сроки токенов и каталог вложений.
+"""
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

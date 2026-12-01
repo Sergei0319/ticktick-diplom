@@ -1,3 +1,6 @@
+// Админ-панель.
+// Статистика по системе и управление пользователями.
+
 import { Card, Col, Row, Statistic } from "antd";
 import { useEffect, useState } from "react";
 import { apiGet, apiSend } from "../api/client";

@@ -1,3 +1,8 @@
+"""Схемы Pydantic.
+
+Тела запросов и JSON-ответы API: auth, заметки, задачи, календарь, админка, синхронизация.
+"""
+
 from datetime import datetime
 from uuid import UUID
 

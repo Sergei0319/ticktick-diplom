@@ -1,10 +1,15 @@
+"""API заметок.
+
+CRUD, корзина, полнотекстовый поиск, вики-ссылки и загрузка вложений.
+"""
+
 import os
 import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from sqlalchemy import text
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import Session, joinedload
 
 from app.config import settings
 from app.deps import DbSession, UserId
@@ -13,6 +18,27 @@ from app.schemas import CreateNoteRequest, NoteDto, NoteLinkDto, NoteListItemDto
 from app.services import wiki_links
 
 router = APIRouter(prefix="/api/notes", tags=["notes"])
+
+_NOTE_LINK_LOAD = (
+    joinedload(Note.outgoing_links).joinedload(NoteLink.target_note),
+    joinedload(Note.incoming_links).joinedload(NoteLink.source_note),
+)
+
+
+# Загружает заметку вместе с входящими и исходящими вики-ссылками
+def _fetch_note_with_links(
+    db: Session, note_id: uuid.UUID, user_id: uuid.UUID, *, include_deleted: bool = False
+) -> Note | None:
+    q = (
+        db.query(Note)
+        .options(*_NOTE_LINK_LOAD)
+        .filter(Note.id == note_id, Note.user_id == user_id)
+    )
+    if include_deleted:
+        q = q.filter(Note.is_deleted.is_(True))
+    else:
+        q = q.filter(Note.is_deleted.is_(False))
+    return q.first()
 
 
 # Собирает полный ответ заметки вместе с входящими и исходящими ссылками
@@ -76,15 +102,7 @@ def search(db: DbSession, user_id: UserId, q: str = Query(...)):
 # Одна заметка со связями
 @router.get("/{note_id}", response_model=NoteDto)
 def get_one(note_id: uuid.UUID, db: DbSession, user_id: UserId):
-    note = (
-        db.query(Note)
-        .options(
-            joinedload(Note.outgoing_links).joinedload(NoteLink.target_note),
-            joinedload(Note.incoming_links).joinedload(NoteLink.source_note),
-        )
-        .filter(Note.id == note_id, Note.user_id == user_id, Note.is_deleted.is_(False))
-        .first()
-    )
+    note = _fetch_note_with_links(db, note_id, user_id)
     if not note:
         raise HTTPException(status.HTTP_404_NOT_FOUND)
     return _map_note(note)
@@ -96,9 +114,8 @@ def create(req: CreateNoteRequest, db: DbSession, user_id: UserId):
     note = Note(user_id=user_id, title=req.title, content=req.content, tags=req.tags or [])
     db.add(note)
     db.commit()
-    db.refresh(note)
     wiki_links.sync_links(db, note, user_id)
-    db.refresh(note)
+    note = _fetch_note_with_links(db, note.id, user_id)
     return _map_note(note)
 
 
@@ -121,7 +138,7 @@ def update(note_id: uuid.UUID, req: UpdateNoteRequest, db: DbSession, user_id: U
     note.updated_at = datetime.now(timezone.utc)
     db.commit()
     wiki_links.sync_links(db, note, user_id)
-    db.refresh(note)
+    note = _fetch_note_with_links(db, note_id, user_id)
     return _map_note(note)
 
 
@@ -153,7 +170,9 @@ def restore(note_id: uuid.UUID, db: DbSession, user_id: UserId):
     note.is_deleted = False
     note.deleted_at = None
     db.commit()
-    db.refresh(note)
+    note = _fetch_note_with_links(db, note_id, user_id)
+    if not note:
+        raise HTTPException(status.HTTP_404_NOT_FOUND)
     return _map_note(note)
 
 

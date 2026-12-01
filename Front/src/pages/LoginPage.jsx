@@ -1,3 +1,6 @@
+// Страница входа.
+// Форма email и пароль, сохранение сессии после успешного ответа API.
+
 import { Button, Form, Input } from "antd";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

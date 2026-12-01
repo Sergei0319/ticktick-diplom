@@ -1,3 +1,6 @@
+// Страница календаря.
+// Список событий и форма добавления нового события.
+
 import { useEffect, useState } from "react";
 import { apiGet, apiSend } from "../api/client";
 import { ErrorMessage } from "../components/ErrorMessage";

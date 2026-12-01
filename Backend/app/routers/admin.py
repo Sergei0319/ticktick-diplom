@@ -1,3 +1,8 @@
+"""API администратора.
+
+Сводная статистика, список пользователей, смена ролей и мягкое удаление.
+"""
+
 import uuid
 from datetime import datetime, timezone
 

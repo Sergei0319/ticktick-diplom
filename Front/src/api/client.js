@@ -1,3 +1,6 @@
+// HTTP-клиент для backend API.
+// Axios с базовым URL, Bearer-токеном и автоматическим refresh при 401.
+
 import axios from "axios";
 import { useAuthStore } from "../store/authStore";
 

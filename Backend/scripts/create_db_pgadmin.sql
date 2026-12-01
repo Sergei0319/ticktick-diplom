@@ -8,7 +8,7 @@ DROP DATABASE IF EXISTS ticktick_db;
 
 DROP ROLE IF EXISTS ticktick_user;
 
-CREATE USER ticktick_user WITH PASSWORD 'ticktick_user';
+CREATE USER ticktick_user WITH PASSWORD 'TickTickPg2026';
 CREATE DATABASE ticktick_db OWNER ticktick_user;
 GRANT ALL PRIVILEGES ON DATABASE ticktick_db TO ticktick_user;
 

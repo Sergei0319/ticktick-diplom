@@ -1,3 +1,5 @@
+// Форма создания события календаря с выбором дат.
+
 import { Button, DatePicker, Input, Space } from "antd";
 import dayjs from "dayjs";
 

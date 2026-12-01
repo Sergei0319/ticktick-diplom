@@ -1,3 +1,8 @@
+"""Подключение к PostgreSQL.
+
+Создаёт движок SQLAlchemy, фабрику сессий и базовый класс моделей.
+"""
+
 from collections.abc import Generator
 
 from sqlalchemy import create_engine

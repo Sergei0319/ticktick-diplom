@@ -1,3 +1,8 @@
+"""Работа с паролями и JWT.
+
+Хеширование паролей, выпуск access/refresh токенов и хеширование refresh для БД.
+"""
+
 import hashlib
 import secrets
 import uuid

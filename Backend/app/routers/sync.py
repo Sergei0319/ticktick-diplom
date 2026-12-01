@@ -1,3 +1,8 @@
+"""API синхронизации.
+
+Выдача изменений клиенту для офлайн- или мультиустройственной синхронизации.
+"""
+
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Query

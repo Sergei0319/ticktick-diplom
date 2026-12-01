@@ -1,3 +1,5 @@
+// Боковое меню навигации по разделам приложения.
+
 import { Menu } from "antd";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";

@@ -1,3 +1,6 @@
+// Страница задач.
+// Список todo, создание и изменение статуса.
+
 import { useEffect, useState } from "react";
 import { apiGet, apiSend } from "../api/client";
 import { ErrorMessage } from "../components/ErrorMessage";

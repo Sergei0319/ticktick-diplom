@@ -2,6 +2,7 @@
 .cursor/
 Backend/.venv/
 Backend/uploads/
+Backend/backups/
 Backend/__pycache__/
 Backend/**/__pycache__/
 Front/node_modules/

@@ -1,3 +1,8 @@
+"""API задач.
+
+Список, просроченные, создание, правка, переключение выполнения и удаление.
+"""
+
 import uuid
 from datetime import datetime, timezone
 

@@ -1,3 +1,6 @@
+// Профиль пользователя.
+// Отображение данных аккаунта и выход из системы.
+
 import { Button, message } from "antd";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";

@@ -1,3 +1,8 @@
+"""API профиля пользователя.
+
+Данные текущего вошедшего пользователя.
+"""
+
 from fastapi import APIRouter
 
 from app.deps import CurrentUser

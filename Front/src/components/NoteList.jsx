@@ -1,3 +1,5 @@
+// Рендер списка заметок или результатов поиска.
+
 import { NoteCard } from "./NoteCard";
 import { EmptyPlaceholder } from "./EmptyPlaceholder";
 

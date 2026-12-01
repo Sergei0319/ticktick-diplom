@@ -1,3 +1,6 @@
+// Каркас авторизованной части интерфейса.
+// Шапка, боковое меню и область для вложенных страниц.
+
 import { Layout, Typography } from "antd";
 import { Outlet } from "react-router-dom";
 import { SideMenu } from "./SideMenu";

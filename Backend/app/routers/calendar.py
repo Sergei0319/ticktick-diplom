@@ -1,3 +1,8 @@
+"""API календаря.
+
+События пользователя: список по диапазону дат и CRUD.
+"""
+
 import uuid
 from datetime import datetime, timezone
 

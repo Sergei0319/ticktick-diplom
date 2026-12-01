@@ -1,3 +1,8 @@
+"""Экспорт текста заметки в файлы.
+
+Формирование DOCX и PDF с учётом markdown и кириллицы.
+"""
+
 import re
 from io import BytesIO
 from pathlib import Path

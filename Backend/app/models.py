@@ -1,3 +1,8 @@
+"""ORM-модели SQLAlchemy.
+
+Таблицы пользователей, заметок, связей, задач, событий, токенов и синхронизации.
+"""
+
 import uuid
 from datetime import datetime
 

@@ -1,3 +1,6 @@
+// Точка входа React-приложения.
+// Подключает роутер, Ant Design и русскую локаль, монтирует App в DOM.
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";

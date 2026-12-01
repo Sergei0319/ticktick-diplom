@@ -1,3 +1,8 @@
+"""API экспорта заметок.
+
+Скачивание одной заметки в формате DOCX или PDF.
+"""
+
 import re
 import uuid
 from urllib.parse import quote

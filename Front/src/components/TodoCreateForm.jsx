@@ -1,3 +1,5 @@
+// Форма создания новой задачи.
+
 import { Button, Input, Select, Space } from "antd";
 
 // Форма создания задачи

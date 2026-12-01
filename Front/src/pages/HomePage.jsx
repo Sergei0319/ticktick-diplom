@@ -1,3 +1,6 @@
+// Главная страница.
+// Показывает счётчики заметок, задач, просрочки и событий со ссылками в разделы.
+
 import { Card, Col, Row, Statistic } from "antd";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";

@@ -1,3 +1,6 @@
+// Корневые маршруты SPA.
+// Гостевые страницы входа и защищённая зона с layout и вложенными страницами.
+
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AdminRoute } from "./components/AdminRoute";
 import { AppLayout } from "./components/AppLayout";

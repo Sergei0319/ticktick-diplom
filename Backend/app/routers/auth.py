@@ -1,3 +1,8 @@
+"""API авторизации.
+
+Регистрация, вход, обновление и отзыв refresh-токена.
+"""
+
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Body, HTTPException, status

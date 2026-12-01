@@ -1,3 +1,6 @@
+// Список заметок.
+// Поиск, фильтр по тегам, создание заметки и корзина.
+
 import { Button, Space } from "antd";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";

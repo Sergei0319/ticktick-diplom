@@ -1,3 +1,6 @@
+// Страница регистрации.
+// Создание учётной записи и автоматический вход после регистрации.
+
 import { Button, Form, Input } from "antd";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

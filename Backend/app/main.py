@@ -1,3 +1,8 @@
+"""Точка входа FastAPI.
+
+Собирает приложение: CORS, статика uploads, подключение роутеров, health-check.
+"""
+
 import os
 from contextlib import asynccontextmanager
 

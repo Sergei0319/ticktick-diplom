@@ -1,3 +1,8 @@
+"""Зависимости FastAPI.
+
+Проверка JWT, извлечение пользователя и типы DbSession, UserId, AdminUser для роутеров.
+"""
+
 import uuid
 from typing import Annotated
 

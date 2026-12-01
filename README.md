@@ -12,12 +12,14 @@
 
 ## База данных (рекомендуется)
 
-Скрипт пересоздаёт PostgreSQL в Docker, накатывает `Backend/ticktick_schema.sql` и миграции Alembic:
+**С бэкапом старой БД и чистым пересозданием** → `Backend/scripts/DB_ИНСТРУКЦИЯ.md`
 
 ```powershell
 # 1) Запусти Docker Desktop
-powershell -File Backend\scripts\init_db.ps1
+powershell -ExecutionPolicy Bypass -File Backend\scripts\reset_db.ps1
 ```
+
+Только пересоздание без бэкапа: `powershell -File Backend\scripts\init_db.ps1`
 
 **Без Docker:** запусти службу PostgreSQL → в pgAdmin выполни `Backend/scripts/create_db_pgadmin.sql`, затем на БД `ticktick_db` — `Backend/ticktick_schema.sql` → в папке `Backend`: `alembic upgrade head`.
 

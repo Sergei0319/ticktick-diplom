@@ -1,3 +1,6 @@
+// Состояние сессии на клиенте (Zustand).
+// Хранит токены и роль пользователя, сохраняет их в localStorage.
+
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
