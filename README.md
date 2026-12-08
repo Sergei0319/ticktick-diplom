@@ -55,3 +55,16 @@ docker compose up --build
 | 7+ таблиц | см. `Backend/ticktick_schema.sql` |
 | .env | `Backend/.env.example` |
 | Docker | `Backend/Dockerfile`, `Front/Dockerfile`, `docker-compose.yml` |
+
+## Для комиссии (исходный код)
+
+Репозиторий: https://github.com/Sergei0319/ticktick-diplom — ветка **`экзамен`**.
+
+| Раздел | Путь в репозитории |
+|--------|---------------------|
+| Backend API | [Backend/app/](https://github.com/Sergei0319/ticktick-diplom/tree/экзамен/Backend/app) |
+| Frontend | [Front/src/](https://github.com/Sergei0319/ticktick-diplom/tree/экзамен/Front/src) |
+| Схема БД | [Backend/ticktick_schema.sql](https://github.com/Sergei0319/ticktick-diplom/blob/экзамен/Backend/ticktick_schema.sql) |
+| Сборка | [docker-compose.yml](https://github.com/Sergei0319/ticktick-diplom/blob/экзамен/docker-compose.yml) |
+
+OpenAPI при запуске: http://localhost:8000/docs
