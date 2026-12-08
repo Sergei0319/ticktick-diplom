@@ -46,6 +46,23 @@ def get_events(
     return [_map(e) for e in events]
 
 
+# События, у которых уже прошло время окончания
+@router.get("/overdue", response_model=list[CalendarEventDto])
+def get_overdue(db: DbSession, user_id: UserId):
+    now = datetime.now(timezone.utc)
+    events = (
+        db.query(CalendarEvent)
+        .filter(
+            CalendarEvent.user_id == user_id,
+            CalendarEvent.is_deleted.is_(False),
+            CalendarEvent.end_at < now,
+        )
+        .order_by(CalendarEvent.end_at.desc())
+        .all()
+    )
+    return [_map(e) for e in events]
+
+
 # Одно событие по id
 @router.get("/{event_id}", response_model=CalendarEventDto)
 def get_one(event_id: uuid.UUID, db: DbSession, user_id: UserId):

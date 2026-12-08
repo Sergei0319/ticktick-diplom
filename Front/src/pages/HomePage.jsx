@@ -18,13 +18,19 @@ export function HomePage() {
   useEffect(() => {
     (async () => {
       try {
-        const [notes, todos, overdue, events] = await Promise.all([
+        const [notes, todos, overdueTodos, overdueEvents, events] = await Promise.all([
           apiGet("/api/notes"),
           apiGet("/api/todos"),
           apiGet("/api/todos/overdue"),
+          apiGet("/api/calendar/overdue"),
           apiGet("/api/calendar"),
         ]);
-        setData({ notes: notes.length, todos: todos.length, overdue: overdue.length, events: events.length });
+        setData({
+          notes: notes.length,
+          todos: todos.length,
+          overdue: overdueTodos.length + overdueEvents.length,
+          events: events.length,
+        });
       } catch (e) {
         setError(e.message);
       } finally {
@@ -54,6 +60,7 @@ export function HomePage() {
         <Col span={6}>
           <Card>
             <Statistic title="Просрочено" value={data.overdue} valueStyle={{ color: "#cf1322" }} />
+            <Link to="/overdue">Открыть →</Link>
           </Card>
         </Col>
         <Col span={6}>

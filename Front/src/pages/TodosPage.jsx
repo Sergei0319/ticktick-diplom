@@ -6,7 +6,7 @@ import { apiGet, apiSend } from "../api/client";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { Loader } from "../components/Loader";
 import { PageTitle } from "../components/PageTitle";
-import { TodoCreateForm } from "../components/TodoCreateForm";
+import { dueAtToIso, TodoCreateForm } from "../components/TodoCreateForm";
 import { TodoItem } from "../components/TodoItem";
 
 // Список задач
@@ -16,6 +16,7 @@ export function TodosPage() {
   const [error, setError] = useState(null);
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState(2);
+  const [dueAt, setDueAt] = useState(null);
 
   // Загружает список с сервера
   async function load() {
@@ -42,12 +43,18 @@ export function TodosPage() {
       <TodoCreateForm
         title={title}
         priority={priority}
+        dueAt={dueAt}
         onTitle={setTitle}
         onPriority={setPriority}
+        onDueAt={setDueAt}
         onSubmit={async () => {
           if (!title.trim()) return;
-          await apiSend("POST", "/api/todos", { title, priority });
+          const payload = { title, priority };
+          const iso = dueAtToIso(dueAt);
+          if (iso) payload.dueAt = iso;
+          await apiSend("POST", "/api/todos", payload);
           setTitle("");
+          setDueAt(null);
           load();
         }}
       />

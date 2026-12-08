@@ -57,6 +57,7 @@ export function CalendarPage() {
         <EventItem
           key={e.id}
           event={e}
+          overdue={new Date(e.endAt) < new Date()}
           onDelete={async (eventId) => {
             await apiSend("DELETE", `/api/calendar/${eventId}`);
             load();

@@ -9,6 +9,7 @@ const baseItems = [
   { key: "/notes", label: "Заметки" },
   { key: "/calendar", label: "Календарь" },
   { key: "/todos", label: "Задачи" },
+  { key: "/overdue", label: "Просрочено" },
   { key: "/profile", label: "Личный кабинет" },
 ];
 

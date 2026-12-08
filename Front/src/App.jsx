@@ -13,6 +13,7 @@ import { NoteDetailPage } from "./pages/NoteDetailPage";
 import { NotesPage } from "./pages/NotesPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { OverduePage } from "./pages/OverduePage";
 import { TodosPage } from "./pages/TodosPage";
 import { useAuthStore } from "./store/authStore";
 
@@ -42,6 +43,7 @@ export function App() {
         <Route path="notes/:id" element={<NoteDetailPage />} />
         <Route path="calendar" element={<CalendarPage />} />
         <Route path="todos" element={<TodosPage />} />
+        <Route path="overdue" element={<OverduePage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route
           path="admin"
