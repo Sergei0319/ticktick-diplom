@@ -1,9 +1,4 @@
-"""add user role column
 
-Revision ID: 20260316_01
-Revises:
-Create Date: 2026-03-16
-"""
 
 # Sequence и Union описывают типы полей ревизии Alembic
 from typing import Sequence, Union
